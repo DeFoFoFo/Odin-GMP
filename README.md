@@ -43,4 +43,4 @@ pacman -S make m4 diffutils tar xz curl mingw-w64-ucrt-x86_64-gcc
 
 ## License
 
-***DO NOT REDISTRIBUTE WITHOUT READING [`THIRD_PARTY.md`](THIRD_PARTY)***
+***DO NOT REDISTRIBUTE WITHOUT READING AND UNDERSTANDING [`THIRD_PARTY.md`](THIRD_PARTY.md)***
