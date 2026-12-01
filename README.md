@@ -1,4 +1,4 @@
-# gmp-odin: Odin bindings for the GMP library
+# Odin-GMP: Odin bindings for the GMP library
 
 GMP or GNU MP (GNU multiple precision arithmetic library), allows calculating arbitrarily large integers and rationals, as well as arbitrarily precise floating point numbers.
 
@@ -40,3 +40,7 @@ pacman -S make m4 diffutils tar xz curl mingw-w64-ucrt-x86_64-gcc
 ```
 2. Run the build_script.sh file via ./build_script.sh
 3. *Voilà*
+
+## License
+
+***DO NOT REDISTRIBUTE WITHOUT READING [`THIRD_PARTY.md`](THIRD_PARTY)***
