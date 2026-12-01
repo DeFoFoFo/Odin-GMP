@@ -40,5 +40,3 @@ pacman -S make m4 diffutils tar xz curl mingw-w64-ucrt-x86_64-gcc
 ```
 2. Run the build_script.sh file via ./build_script.sh
 3. *Voilà*
-
-You can freely modify some variables inside the script like FLAGS for your own needs
