@@ -121,6 +121,42 @@ cd "gmp-$VERSION"
 make -j"$JOBS"
 make check -j"$JOBS"
 
+if [ "$OS" = "windows" ]; then
+	if [ "$ARCH" != "amd64" ]; then
+		echo "Warning: the Windows link shim is only written for amd64." >&2
+	else
+		SHIM_CC="${CC:-}"
+		if [ -z "$SHIM_CC" ]; then
+			if command -v gcc >/dev/null 2>&1; then SHIM_CC="gcc"; else SHIM_CC="clang"; fi
+		fi
+
+		cat >msvc_link_shim.c <<'EOF'
+#include <stdio.h>
+#include <stdarg.h>
+
+__asm__(
+	".text\n"
+	".globl ___chkstk_ms\n"
+	"___chkstk_ms:\n"
+	"\tjmp __chkstk\n");
+
+extern int __stdio_common_vfprintf(unsigned long long options, FILE *stream,
+                                   const char *format, void *locale, va_list args);
+
+int __mingw_fprintf(FILE *stream, const char *format, ...)
+{
+	va_list args;
+	va_start(args, format);
+	int result = __stdio_common_vfprintf(0, stream, format, NULL, args);
+	va_end(args);
+	return result;
+}
+EOF
+		"$SHIM_CC" -O2 -D__USE_MINGW_ANSI_STDIO=0 -c msvc_link_shim.c -o msvc_link_shim.o
+		"${AR:-ar}" rs .libs/libgmp.a msvc_link_shim.o
+	fi
+fi
+
 # Install the archive into lib/
 mkdir -p "$SCRIPT_DIR/lib"
 

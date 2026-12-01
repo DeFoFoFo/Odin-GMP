@@ -34,7 +34,7 @@ The GMP library is best built on your own system for optimal performance
 
 > NOTE: You can freely modify some variables inside the script like FLAGS for your own needs
 
-1. Go into a UCRT64 or CLANG64 shell (MSYS2 recommended) and run:
+1. Go into a MSYS2 MinGW shell and run:
 ```bash
 pacman -S make m4 diffutils tar xz curl mingw-w64-ucrt-x86_64-gcc
 ```
