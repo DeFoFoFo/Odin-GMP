@@ -1,6 +1,5 @@
 package fibonacci
 
-import "core:fmt"
 import "../../gmp"
 
 CALCULATE_N_FIBONACCI :: #config(CALCULATE_N, 100000)
@@ -24,10 +23,5 @@ main :: proc() {
 		gmp.z_fib_ui(&result, CALCULATE_N_FIBONACCI)
 	}
 
-	size := gmp.z_sizeinbase(result, 10)
-	fmt.println("Number of digits (may be off by 1):", size)
-	container := make([]byte, size + 1)
-	defer delete(container)
-
-	fmt.println(gmp.z_get_str(cstring(raw_data(container)), 10, result))
+	gmp.z_dump(result)
 }

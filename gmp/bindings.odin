@@ -115,7 +115,9 @@ foreign lib {
 	z_divisible_ui_p :: proc(#by_ptr numerator: Integer, divisor: c.ulong) -> b32 ---
 	// Returns true if numerator is EXACTLY divisible by 2 ^ bits
 	z_divisible_2exp_p :: proc(#by_ptr numerator: Integer, bits: c.ulong) -> b32 ---
-	@(disabled=true)
+	// Prints the num to stdout in base 10
+	//
+	// NOTE: prefer z_out_str if you want control over allocations or out stream
 	z_dump :: proc(#by_ptr num: Integer) ---
 	// Fill rop with word data from op
 	//
@@ -188,8 +190,8 @@ foreign lib {
 	z_gcd :: proc(rop: ^Integer, #by_ptr op1, op2: Integer) ---
 	// Set rop to the greatest common divisor of op1 and op2, always returns a positive rop unless op1 and op2 are 0, then rop is 0
 	z_gcd_ui :: proc(rop: ^Integer, #by_ptr op1: Integer, op2: c.ulong) -> c.ulong ---
-	@(disabled=true)
-	z_gcdext :: proc() ---
+	// Set g to the greatest common divisor, of num1 and num2, and set s and t to coefficients satisfying num1*s + num2*t = g
+	z_gcdext :: proc(g, s, t: ^Integer, #by_ptr num1, num2: Integer) ---
 	// Convert num to a double, truncating if necessary
 	z_get_d :: proc(#by_ptr num: Integer) -> c.double ---
 	// Convert num to a double, truncating if necessary. Returns the exponent separately
@@ -283,8 +285,10 @@ foreign lib {
 	z_lucnum_ui :: proc(Ln: ^Integer, n: c.ulong) ---
 	// Set Ln to the nth Lucas number and Lnsub1 to the n-1th Lucas number
 	z_lucnum2_ui :: proc(Ln, Lnsub1: ^Integer, n: c.ulong) ---
-	@(disabled=true)
-	z_millerrabin :: proc() ---
+	// Returns if num is prime using the millerrabin method, the probability of a false positive is (1/4)^reps
+	//
+	// NOTE: A reasonable value of reps is 25
+	z_millerrabin :: proc(#by_ptr num: Integer, reps: c.int) -> Is_Prime ---
 	// Set remainder to numerator % divisor
 	z_mod :: proc(remainder: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Set rop to op1 * op2
@@ -305,7 +309,13 @@ foreign lib {
 	z_out_raw :: proc(stream: ^libc.FILE, #by_ptr src: Integer) -> c.size_t ---
 	// Output op to a stdio stream as a string of base, returns the number of bytes written
 	z_out_str :: proc(stream: ^libc.FILE, base: c.int, #by_ptr src: Integer) -> c.size_t ---
+	// Returns true if num is a perfect power, i.e. there exists integers A and B, with B>1, such that num equals A raised to the power B.
+	//
+	// NOTE: both 0 and 1 are considered perfect powers
 	z_perfect_power_p :: proc(#by_ptr num: Integer) -> b32 ---
+	// Returns true if num is a perfect square, i.e. the sqrt of num is an integer
+	//
+	// NOTE: both 0 and 1 are considered perfect squares
 	z_perfect_square_p :: proc(#by_ptr num: Integer) -> b32 ---
 	// If op >= 0, returns the number of 1 bits, if op < 0, returns max(u64)
 	z_popcount :: proc(#by_ptr op: Integer) -> c.ulong ---
@@ -331,10 +341,10 @@ foreign lib {
 	z_realloc2 :: proc(num: ^Integer, bits: c.ulong) ---
 	// Remove all occurences of the factor from num and store the result in rop, returns how many times the factor was removed
 	z_remove :: proc(rop: ^Integer, #by_ptr num, factor: Integer) -> c.ulong ---
-	@(disabled=true)
-	z_root :: proc() ---
-	@(disabled=true)
-	z_rootrem :: proc() ---
+	// Set rop to the truncated integer part of the nth root of op, returns true if the computation was exact
+	z_root :: proc(rop: ^Integer, #by_ptr op: Integer, n: c.ulong) ---
+	// Set rop to the truncated integer part of the nth root of op and rem to the remainder
+	z_rootrem :: proc(rop, rem: ^Integer, #by_ptr op: Integer, n: c.ulong) ---
 	// Generate a random integer with long strings of zeros and ones in binary representation in the range 2^(n-1)..=2^n-1
 	z_rrandomb :: proc(rop: ^Integer, state: ^Random_State, bits: c.ulong) ---
 	// Scan num from the starting_bit and return the first 0 bit found, if no 0 bit is found, max(u64) is returned
