@@ -54,7 +54,7 @@ foreign lib {
 	// Divide returning the quotient ceiled
 	z_cdiv_q :: proc(quotient: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the quotient ceiled
-	z_cdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_cdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the quotient ceiled
 	z_cdiv_q_ui :: proc(quotient: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the quotient and remainder ceiled
@@ -64,7 +64,7 @@ foreign lib {
 	// Divide returning the remainder ceiled
 	z_cdiv_r :: proc(remainder: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the remainder ceiled
-	z_cdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_cdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the remainder ceiled
 	z_cdiv_r_ui :: proc(remainder: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the remainder ceiled
@@ -102,7 +102,7 @@ foreign lib {
 	// Returns true if num is congruent to congruent % divisor
 	Z_congruent_p :: proc(#by_ptr num, congruent, divisor: Integer) -> b32 ---
 	// Returns true if num is congruent to congruent % 2 ^ bits
-	z_congruent_2exp_p :: proc(#by_ptr num, congruent: Integer, bits: c.ulong) -> b32 ---
+	z_congruent_2exp_p :: proc(#by_ptr num, congruent: Integer, bits: Bit_Count) -> b32 ---
 	// Returns true if num is congruent to congruent % divisor
 	Z_congruent_ui_p :: proc(#by_ptr num: Integer, congruent, divisor: c.ulong) -> b32 ---
 	// Divide numerator by divisor returning quotient ONLY if numerator can be divided by divisor
@@ -114,7 +114,7 @@ foreign lib {
 	// Returns true if numerator is EXACTLY divisible by divisor
 	z_divisible_ui_p :: proc(#by_ptr numerator: Integer, divisor: c.ulong) -> b32 ---
 	// Returns true if numerator is EXACTLY divisible by 2 ^ bits
-	z_divisible_2exp_p :: proc(#by_ptr numerator: Integer, bits: c.ulong) -> b32 ---
+	z_divisible_2exp_p :: proc(#by_ptr numerator: Integer, bits: Bit_Count) -> b32 ---
 	// Prints the num to stdout in base 10
 	//
 	// NOTE: prefer z_out_str if you want control over allocations or out stream
@@ -155,7 +155,7 @@ foreign lib {
 	// Divide returning the quotient floored
 	z_fdiv_q :: proc(quotient: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the quotient floored
-	z_fdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_fdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the quotient floored
 	z_fdiv_q_ui :: proc(quotient: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the quotient and remainder floored
@@ -165,7 +165,7 @@ foreign lib {
 	// Divide returning the remainder floored
 	z_fdiv_r :: proc(remainder: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the remainder floored
-	z_fdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_fdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the remainder floored
 	z_fdiv_r_ui :: proc(remainder: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the remainder floored
@@ -205,7 +205,7 @@ foreign lib {
 	// Return limb n from num, the least significant limb is 0, returns 0 if n is greater than the limb amount
 	z_getlimbn :: proc(#by_ptr num: Integer, n: c.size_t) -> Limb ---
 	// If op1 and op2 are both >= 0 or <0, return the hamming distance between op1 and op2 (number of bits different), else return max(u64)
-	z_hamdist :: proc(#by_ptr op1, op2: Integer) ---
+	z_hamdist :: proc(#by_ptr op1, op2: Integer) -> Bit_Count ---
 	// Set rop from an array of word data at op
 	//
 	// The parameters specify the format of the data. count many words are read, each size bytes. order can be 1 for most significant word first or -1 for least significant first.
@@ -234,7 +234,7 @@ foreign lib {
 	// Initialize and set to 0
 	z_init :: proc(num: ^Integer) ---
 	// Initialize to n bits and set to 0
-	z_init2 :: proc(num: ^Integer, bits: c.ulong) ---
+	z_init2 :: proc(num: ^Integer, bits: Bit_Count) ---
 	// Initialize nums and set them to 0
 	//
 	// WARNING: You need to pass an Integer nil pointer yourself at the end
@@ -318,7 +318,7 @@ foreign lib {
 	// NOTE: both 0 and 1 are considered perfect squares
 	z_perfect_square_p :: proc(#by_ptr num: Integer) -> b32 ---
 	// If op >= 0, returns the number of 1 bits, if op < 0, returns max(u64)
-	z_popcount :: proc(#by_ptr op: Integer) -> c.ulong ---
+	z_popcount :: proc(#by_ptr op: Integer) -> Bit_Count ---
 	// Set rop to base ^ exp
 	z_pow_ui :: proc(rop: ^Integer, #by_ptr base: Integer, exp: c.ulong) ---
 	// Set rop to  base ^ exp % mod
@@ -338,7 +338,7 @@ foreign lib {
 	@(deprecated="Use z_rrandomb instead")
 	z_random2 :: proc(rop: ^Integer, n_limbs: c.long) ---
 	// Change the space allocated for x to n bits, if the bits is not large enough, num is set to 0
-	z_realloc2 :: proc(num: ^Integer, bits: c.ulong) ---
+	z_realloc2 :: proc(num: ^Integer, bits: Bit_Count) ---
 	// Remove all occurences of the factor from num and store the result in rop, returns how many times the factor was removed
 	z_remove :: proc(rop: ^Integer, #by_ptr num, factor: Integer) -> c.ulong ---
 	// Set rop to the truncated integer part of the nth root of op, returns true if the computation was exact
@@ -346,7 +346,7 @@ foreign lib {
 	// Set rop to the truncated integer part of the nth root of op and rem to the remainder
 	z_rootrem :: proc(rop, rem: ^Integer, #by_ptr op: Integer, n: c.ulong) ---
 	// Generate a random integer with long strings of zeros and ones in binary representation in the range 2^(n-1)..=2^n-1
-	z_rrandomb :: proc(rop: ^Integer, state: ^Random_State, bits: c.ulong) ---
+	z_rrandomb :: proc(rop: ^Integer, state: ^Random_State, bits: Bit_Count) ---
 	// Scan num from the starting_bit and return the first 0 bit found, if no 0 bit is found, max(u64) is returned
 	z_scan0 :: proc(#by_ptr num: Integer, starting_bit: c.ulong = 0) ---
 	// Scan num from the starting_bit and return the first 1 bit found, if no 1 bit is found, max(u64) is returned
@@ -392,7 +392,7 @@ foreign lib {
 	// Divide returning the quotient truncated
 	z_tdiv_q :: proc(quotient: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the quotient truncated
-	z_tdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_tdiv_q_2exp :: proc(quotient: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the quotient truncated
 	z_tdiv_q_ui :: proc(quotient: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the quotient and remainder truncated
@@ -402,7 +402,7 @@ foreign lib {
 	// Duvude returning the remainder truncated
 	z_tdiv_r :: proc(remainder: ^Integer, #by_ptr numerator, divisor: Integer) ---
 	// Divide numerator by 2 ^ bits returning the remainder truncated
-	z_tdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: c.ulong) ---
+	z_tdiv_r_2exp :: proc(remainder: ^Integer, #by_ptr numerator: Integer, bits: Bit_Count) ---
 	// Divide returning the remainder truncated
 	z_tdiv_r_ui :: proc(remainder: ^Integer, #by_ptr numerator: Integer, divisor: c.ulong) -> c.ulong ---
 	// Divide returning the remainder truncated
@@ -412,7 +412,7 @@ foreign lib {
 	// Set rop to base ^ exp
 	z_ui_pow_ui :: proc(rop: ^Integer, base, exp: c.ulong) ---
 	// Generate a uniformely distributed random integer in the range 0 ..= 2^n-1 bits
-	z_urandomb :: proc(rop: ^Integer, random: ^Random_State, bits: c.ulong) ---
+	z_urandomb :: proc(rop: ^Integer, random: ^Random_State, bits: Bit_Count) ---
 	// Generate a uniformely distributed random integer in the range 0 ..= n-1 digits
 	z_urandomm :: proc(rop: ^Integer, random: ^Random_State, #by_ptr src: Integer) ---
 	// Set rop to op1 XOR op2
@@ -511,7 +511,7 @@ foreign lib {
 	// Set rop to numerator / divisor
 	q_div :: proc(rop: ^Rational, #by_ptr numerator, divisor: Rational) ---
 	// Set rop to numerator / 2 ^ bits
-	q_div_2exp :: proc(rop: ^Rational, #by_ptr numerator: Rational, bits: c.ulong) ---
+	q_div_2exp :: proc(rop: ^Rational, #by_ptr numerator: Rational, bits: Bit_Count) ---
 	// Returns op1 == op2
 	q_equal :: proc(#by_ptr op1, op2: Rational) -> b32 ---
 	// Set numerator to num's numerator
@@ -537,7 +537,7 @@ foreign lib {
 	// Set rop to op1 * op2
 	q_mul :: proc(rop: ^Rational, #by_ptr op1, op2: Rational) ---
 	// Set rop to op1 * 2 ^ bits
-	q_mul_2exp :: proc(rop: ^Rational, #by_ptr op1: Rational, bits: c.ulong) ---
+	q_mul_2exp :: proc(rop: ^Rational, #by_ptr op1: Rational, bits: Bit_Count) ---
 	// Set rop to -op
 	q_neg :: proc(rop: ^Rational, #by_ptr op: Rational) ---
 	// Output op to a stdio stream as a string of base, returns the number of bytes written

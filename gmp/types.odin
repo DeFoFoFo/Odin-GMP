@@ -4,6 +4,7 @@ import "core:c"
 
 Limb :: distinct uint
 Limb_Signed :: distinct int
+Bit_Count :: c.ulong
 
 Integer :: struct {
 	_alloc: c.int,
