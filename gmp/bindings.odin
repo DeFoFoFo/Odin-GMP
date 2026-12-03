@@ -585,4 +585,171 @@ q_sgn :: #force_inline proc "contextless" (#by_ptr num: Rational) -> c.int {
 // Float functions
 @(default_calling_convention="c", link_prefix="__gmp", require_results)
 foreign lib {
+	// Set rop to abs(op)
+	f_abs :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Set rop to op1 + op2
+	f_add :: proc(rop: ^Float, #by_ptr op1, op2: Float) ---
+	// Set rop to op1 + op2
+	f_add_ui :: proc(rop: ^Float, #by_ptr op1: Float, op2: c.ulong) ---
+	// Set rop to op ceiled
+	f_ceil :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Clear a Float
+	f_clear :: proc(num: ^Float) ---
+	// Clear Floats
+	//
+	// WARNING: You need to provide a nil pointer at the end
+	f_clears :: proc(num: ^Float, #c_vararg args: ..^Float) ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	f_cmp :: proc(#by_ptr op1, op2: Float) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	//
+	// WARNING: undefined if op2 is NaN
+	f_cmp_d :: proc(#by_ptr op1: Float, op2: c.double) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	f_cmp_si :: proc(#by_ptr op1: Float, op2: c.long) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	f_cmp_ui :: proc(#by_ptr op1: Float, op2: c.ulong) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	f_cmp_z :: proc(#by_ptr op1: Float, #by_ptr op2: Integer) -> c.int ---
+	// Set rop to op1 / op2
+	f_div :: proc(rop: ^Float, #by_ptr op1, op2: Float) ---
+	// Set rop to op1 / 2 ^ bits
+	f_div_2exp :: proc(rop: ^Float, #by_ptr op1: Float, bits: Bit_Count) ---
+	// Set rop to op1 / op2
+	f_div_ui :: proc(rop: ^Float, #by_ptr op1: Float, op2: c.ulong) ---
+	// Returns true if the first n bits of op1 and op2 are equal
+	@(deprecated="This procedure is ill defined and should not be used")
+	f_eq :: proc(#by_ptr op1, op2: Float, bits: Bit_Count) -> b32 ---
+	// Return true if num truncated fits in an int
+	f_fits_sint_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Return true if num truncated fits in a long
+	f_fits_slong_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Return true if num truncated fits in an short
+	f_fits_sshort_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Return true if num truncated fits in a uint
+	f_fits_uint_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Return true if num truncated fits in a ulong
+	f_fits_ulong_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Return true if num truncated fits in a ushort
+	f_fits_ushort_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Set rop to op floored
+	f_floor :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Convert num to a double truncating if necessary
+	f_get_d :: proc(#by_ptr num: Float) -> c.double ---
+	// Return the default precision used
+	f_get_default_prec :: proc() -> Bit_Count ---
+	// Convert num to a double truncating if necessary, the exponent is returned separately
+	f_get_d_2exp :: proc(exp: ^c.long, #by_ptr num: Float) -> c.double ---
+	// Return the current precision of num
+	f_get_prec :: proc(#by_ptr num: Float) -> Bit_Count ---
+	// Convert num to a long
+	//
+	// WARNING: If num is too large for a long, the results are undefined
+	f_get_si :: proc(#by_ptr num: Float) -> c.long ---
+	f_get_str :: proc(container: cstring, exp: ^c.long, base: c.int, n_digits: c.size_t, #by_ptr num: Float) -> cstring ---
+	// Convert num to a ulong
+	//
+	// WARNING: If num is too large for a ulong, the results are undefined
+	f_get_ui :: proc(#by_ptr num: Float) -> c.ulong ---
+	// Initialize and set to 0, precision is undefined unless f_set_default_prec has been called
+	f_init :: proc(num: ^Float) ---
+	// Initialize and set to 0, precision will be n bits
+	f_init2 :: proc(num: ^Float, bits: Bit_Count) ---
+	// Initialize and set to 0 a list of Floats
+	//
+	// WARNING: You need to provide a nil pointer at the end
+	f_inits :: proc(num: ^Float, #c_vararg args: ..^Float) ---
+	// Initialize and set rop to op
+	f_init_set :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Initialize and set rop to op
+	f_init_set_d :: proc(rop: ^Float, op: c.double) ---
+	// Initialize and set rop to op
+	f_init_set_si :: proc(rop: ^Float, op: c.long) ---
+	// Initialize and set rop to op in str, the string is of the form Man@Exp or if the base is <= 10, ManeExp or simply Man, 0 is returned if the str is valid, otherwise -1
+	f_init_set_str :: proc(rop: ^Float, str: cstring, base: c.int = 10) -> c.int ---
+	// Initialize and set rop to op
+	f_init_set_ui :: proc(rop: ^Float, op: c.ulong) ---
+	// Read a string in base from stream and put the num in rop, return the number of bytes read
+	f_inp_str :: proc(rop: ^Float, stream: ^libc.FILE, base: c.int = 10) -> c.size_t ---
+	// Return true if num is an integer
+	f_integer_p :: proc(#by_ptr num: Float) -> b32 ---
+	// Set rop to op1 * op2
+	f_mul :: proc(rop: ^Float, #by_ptr op1, op2: Float) ---
+	// Set rop to op1 * 2 ^ bits
+	f_mul_2exp :: proc(rop: ^Float, #by_ptr op1: Float, op2: Bit_Count) ---
+	// Set rop to op1 * op2
+	f_mul_ui :: proc(rop: ^Float, #by_ptr op1: Float, op2: c.ulong) ---
+	// Set rop to -op
+	f_neg :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Print num to stream as a string of digits and return the number of bytes written
+	f_out_str :: proc(stream: ^libc.FILE, base: c.int, n_digits: c.size_t, #by_ptr num: Float) -> c.size_t ---
+	// Set rop to op1 ^ op2
+	f_pow_ui :: proc(rop: ^Float, #by_ptr op1: Float, op2: c.ulong) ---
+	// Set rop to a random float of at most n_limbs, with long strings of 0 and 1 in binary, when n_limbs is negative, a negative random number is generated.
+	// The exponent is in the interval of -exp to exp
+	f_random2 :: proc(rop: ^Float, n_limbs, exp: c.long) ---
+	// Set rop to the relative difference between op1 and op2: abs(op1-op2)/op1
+	f_reldiff :: proc(rop: ^Float, #by_ptr op1, op2: Float) ---
+	// Set rop to op
+	f_set :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Set rop to op
+	f_set_d :: proc(rop: ^Float, op: c.double) ---
+	// Set the default precision to be ***at least*** n bits
+	//
+	// WARNING: Previously initialized variables are unaffected
+	f_set_default_prec :: proc(bits: Bit_Count) ---
+	// Set the precision of rop to be ***at least*** n bits, the value in rop will be truncated
+	//
+	// WARNING: This reallocates and should not be used in a tight loop
+	f_set_prec :: proc(rop: ^Float, bits: Bit_Count) ---
+	// Set the precision of rop to be ***at least*** n bits, the value in rop will be unchanged until a new value is written to rop
+	//
+	// WARNING: precision should not be greater than current precision
+	//
+	// WARNING: original precision should be restored using another f_set_prec_raw before clearing or using f_set_prec
+	f_set_prec_raw :: proc(rop: ^Float, bits: Bit_Count) ---
+	// Set rop to op
+	f_set_q :: proc(rop: ^Float, #by_ptr op: Rational) ---
+	// Set rop to op
+	f_set_si :: proc(rop: ^Float, op: c.long) ---
+	// Set rop to op in str, the string is of the form Man@Exp or if the base is <= 10, ManeExp or simply Man, 0 is returned if the str is valid, otherwise -1
+	f_set_str :: proc(rop: ^Float, str: cstring, base: c.int = 10) -> c.int ---
+	// Set rop to op
+	f_set_ui :: proc(rop: ^Float, op: c.ulong) ---
+	// Set rop to op
+	f_set_z :: proc(rop: ^Float, #by_ptr op: Integer) ---
+	// Return the size of num
+	f_size :: proc(#by_ptr num: Float) -> c.size_t ---
+	// Set rop to sqrt(op)
+	f_sqrt :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Set rop to sqrt(op)
+	f_sqrt_ui :: proc(rop: ^Float, op: c.ulong) ---
+	// Set rop to op1 - op2
+	f_sub :: proc(rop: ^Float, #by_ptr op1, op2: Float) ---
+	// Set rop to op1 - op2
+	f_sub_ui :: proc(rop: ^Float, #by_ptr op1: Float, op2: c.ulong) ---
+	// Swap num1 and num2 efficiently
+	f_swap :: proc(num1, num2: ^Float) ---
+	// Set rop to op truncated towards 0
+	f_trunc :: proc(rop: ^Float, #by_ptr op: Float) ---
+	// Set rop to op1 / op2
+	f_ui_div :: proc(rop: ^Float, op1: c.ulong, #by_ptr op2: Float) ---
+	// Set rop to op1 - op2
+	f_ui_sub :: proc(rop: ^Float, op1: c.ulong, #by_ptr op2: Float) ---
+	// Set rop to a uniformely distributed random float, such that 0 <= rop < 1, with n bits significant in the mantissa
+	//
+	// WARNING: state must be initialized by randinit
+	f_urandomb :: proc(rop: ^Float, state: ^Random_State, bits: Bit_Count) ---
+}
+
+// Returns -1 if num<0, 0 if num==0, 1 if num>0
+@(require_results)
+f_sgn :: #force_inline proc "contextless" (#by_ptr num: Float) -> c.int {
+	if num._size < 0 {
+		return -1
+	}
+	if num._size > 0 {
+		return 1
+	}
+	return 0
 }
