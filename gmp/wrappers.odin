@@ -200,6 +200,11 @@ div_2exp :: proc {
 	f_div_2exp,
 }
 
+mod :: proc {
+	z_mod,
+	z_mod_ui,
+}
+
 pow :: proc {
 	z_pow_ui,
 	z_ui_pow_ui,
@@ -266,4 +271,31 @@ swap :: proc {
 	z_swap,
 	q_swap,
 	f_swap,
+}
+
+get_d :: proc {
+	z_get_d,
+	q_get_d,
+	f_get_d,
+}
+
+get_d_2exp :: proc {
+	z_get_d_2exp,
+	f_get_d_2exp,
+}
+
+get_si :: proc {
+	z_get_si,
+	f_get_si,
+}
+
+get_ui :: proc {
+	z_get_ui,
+	f_get_ui,
+}
+
+get_str :: proc {
+	z_get_str,
+	q_get_str,
+	f_get_str,
 }
