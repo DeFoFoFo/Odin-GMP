@@ -75,26 +75,26 @@ foreign lib {
 	z_clears :: proc(num: ^Integer, #c_vararg args: ..^Integer) ---
 	// Clear bit at bit_index
 	z_clrbit :: proc(num: ^Integer, bit_index: c.ulong) ---
-	// Returns true if op1 == op2
-	z_cmp :: proc(#by_ptr op1, op2: Integer) -> b32 ---
-	// Returns true if op1 == op2
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	z_cmp :: proc(#by_ptr op1, op2: Integer) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
 	//
 	// WARNING: undefined if op2 is NaN
-	z_cmp_d :: proc(#by_ptr op1: Integer, op2: c.double) -> b32 ---
-	// Returns true if op1 == op2
-	z_cmp_si :: proc(#by_ptr op1: Integer, op2: c.long) -> b32 ---
-	// Returns true if op1 == op2
-	z_cmp_ui :: proc(#by_ptr op1: Integer, op2: c.ulong) -> b32 ---
-	// Returns true if abs(op1) == abs(op2)
-	z_cmp_abs :: proc(#by_ptr op1, op2: Integer) -> b32 ---
-	// Returns true if abs(op1) == abs(op2)
+	z_cmp_d :: proc(#by_ptr op1: Integer, op2: c.double) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	z_cmp_si :: proc(#by_ptr op1: Integer, op2: c.long) -> c.int ---
+	// Returns a positive if op1 > op2, 0 if op1 = op2, a negative if op1 < op2
+	z_cmp_ui :: proc(#by_ptr op1: Integer, op2: c.ulong) -> c.int ---
+	// Returns a positive if abs(op1) > abs(op2), 0 if abs(op1) = abs(op2), a negative if abs(op1) < abs(op2)
+	z_cmp_abs :: proc(#by_ptr op1, op2: Integer) -> c.int ---
+	// Returns a positive if abs(op1) > abs(op2), 0 if abs(op1) = abs(op2), a negative if abs(op1) < abs(op2)
 	//
 	// WARNING: undefined if op2 is NaN
-	z_cmp_abs_d :: proc(#by_ptr op1: Integer, op2: c.double) -> b32 ---
-	// Returns true if abs(op1) == abs(op2)
-	z_cmp_abs_si :: proc(#by_ptr op1: Integer, op2: c.long) -> b32 ---
-	// Returns true if abs(op1) == abs(op2)
-	z_cmp_abs_ui :: proc(#by_ptr op1: Integer, op2: c.ulong) -> b32 ---
+	z_cmp_abs_d :: proc(#by_ptr op1: Integer, op2: c.double) -> c.int ---
+	// Returns a positive if abs(op1) > abs(op2), 0 if abs(op1) = abs(op2), a negative if abs(op1) < abs(op2)
+	z_cmp_abs_si :: proc(#by_ptr op1: Integer, op2: c.long) -> c.int ---
+	// Returns a positive if abs(op1) > abs(op2), 0 if abs(op1) = abs(op2), a negative if abs(op1) < abs(op2)
+	z_cmp_abs_ui :: proc(#by_ptr op1: Integer, op2: c.ulong) -> c.int ---
 	// Set rop to the one's complement of op
 	z_com :: proc(rop: ^Integer, #by_ptr op: Integer) ---
 	// Set rop to complement bit of bit_index

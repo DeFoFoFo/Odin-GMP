@@ -7,17 +7,17 @@ OWN_FIB :: #config(USE_OWN_FIB, true)
 
 main :: proc() {
 	result, num1, num2: gmp.Integer
-	gmp.z_inits(&num1, &num2, &result, nil)
-	defer gmp.z_clears(&num1, &num2, &result, nil)
+	gmp.init(&num1, &num2, &result, nil)
+	defer gmp.clear(&num1, &num2, &result, nil)
 
 	when OWN_FIB { // Not very fast method of calculating but understandable
-		gmp.z_set_ui(&num1, 0)
-		gmp.z_set_ui(&num2, 1)
+		gmp.set(&num1, 0)
+		gmp.set(&num2, 1)
 
 		for i in 0..<CALCULATE_N_FIBONACCI {
-			gmp.z_add(&result, num1, num2)
-			gmp.z_swap(&result, &num1)
-			gmp.z_set(&num2, result)
+			gmp.add(&result, num1, num2)
+			gmp.swap(&result, &num1)
+			gmp.set(&num2, result)
 		}
 	} else { // GMP's fibonacci function
 		gmp.z_fib_ui(&result, CALCULATE_N_FIBONACCI)
