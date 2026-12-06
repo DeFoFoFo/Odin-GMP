@@ -3,7 +3,7 @@
 GMP or GNU MP (GNU multiple precision arithmetic library), allows calculating arbitrarily large integers and rationals, as well as arbitrarily precise floating point numbers.
 
 For more information on how to use GNU MP, please refer to the documentation.
-It is composed from the file doc/gmp.texi, and can be displayed on the screen
+It is composed from the file doc/gmp.info, and can be displayed on the screen
 or printed.
 
 > Use - info -f doc/gmp.info to display it in your terminal
