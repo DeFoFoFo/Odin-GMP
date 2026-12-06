@@ -753,3 +753,51 @@ f_sgn :: #force_inline proc "contextless" (#by_ptr num: Float) -> c.int {
 	}
 	return 0
 }
+
+// Random number functions
+@(default_calling_convention="c", link_prefix="__gmp_", require_results)
+foreign lib {
+	@(deprecated="Obsolete")
+	randinit :: proc(state: ^Random_State, algorithm: Random_Algorithm, #c_vararg args: ..any) ---
+	// Initialize state with a default algorithm that is a compromise between speed and randomness
+	randinit_default :: proc(state: ^Random_State) ---
+	// Initialize state with a Linear Congruential algorithm: X = (A*X + C) % 2^M2EXP
+	//
+	// The low bits of X in this algorithm are not very random.  The least
+	// significant bit will have a period no more than 2, and the second
+	// bit no more than 4, etc.  For this reason only the high half of
+	// each X is actually used.
+	//
+	// When a random number of more than M2EXP/2 bits is to be generated,
+	// multiple iterations of the recurrence are used and the results
+	// concatenated.
+	randinit_lc_2exp :: proc(state: ^Random_State, #by_ptr A: Integer, C: c.ulong, M2EXP: Bit_Count) ---
+	// Initialize STATE for a linear congruential algorithm as per
+	// 'gmp_randinit_lc_2exp'.  A, C and M2EXP are selected from a table,
+	// chosen so that SIZE bits (or more) of each X will be used, i.e.
+	// M2EXP/2 >= SIZE.
+	//
+	// If successful the return value is non-zero.  If SIZE is bigger than
+	// the table data provides then the return value is zero.  The maximum
+	// SIZE currently supported is 128.
+	//
+	// randinit_lc_2exp_size
+	randinit_lc_2exp_size :: proc(state: ^Random_State, SIZE: Bit_Count) -> c.int ---
+	// Initialize state with a Mersenne Twister algorithm, fast and good randomness
+	randinit_mt :: proc(state: ^Random_State) ---
+	// Initialize and set state with op
+	randinit_set :: proc(state: ^Random_State, #by_ptr other: Random_State) ---
+	// Set an initial seed value into state
+	randseed :: proc(state: ^Random_State, #by_ptr seed: Integer) ---
+	// Set an initial seed value into state
+	randseed_ui :: proc(state: ^Random_State, seed: c.ulong) ---
+	// Clear memory in state
+	randclear :: proc(state: ^Random_State) ---
+	// Return a uniformly distributed random number of N bits, i.e. in the
+	// range 0 to 2^N-1 inclusive.  N must be less than or equal to the
+	// number of bits in an 'unsigned long'
+	urandomb_ui :: proc(state: ^Random_State, n_bits: Bit_Count) -> c.ulong ---
+	// Return a uniformly distributed random number in the range 0 to N-1,
+	// inclusive
+	urandomm_ui :: proc(state: ^Random_State, n_bits: Bit_Count) -> c.ulong ---
+}
