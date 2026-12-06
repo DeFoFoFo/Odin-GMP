@@ -12,15 +12,13 @@ FLOAT_PRECISION :: #config(FLOAT_PRECISION, 64)
 main :: proc() {
 	tmpq, pi, term: gmp.Rational
 	tmpi, den: gmp.Integer
-	gmp.init(&den, 1)
-	defer gmp.clear(&den)
+	gmp.init(&den, &tmpi, nil)
+	defer gmp.clear(&den, &tmpi, nil)
+	gmp.set(&den, 1)
 
-	gmp.init(&tmpq)
-	gmp.init(&tmpi)
-
-	gmp.init(&pi)
-	gmp.init(&term, 1)
-	defer gmp.clear(&pi, &term, nil)
+	gmp.init(&pi, &term, &tmpq, nil)
+	defer gmp.clear(&pi, &term, &tmpq, nil)
+	gmp.set(&term, 1)
 
 	add := true
 	for i in 0..<N_ITERATION {
