@@ -13,6 +13,7 @@ main :: proc() {
 
 	num: gmp.Integer
 	gmp.z_urandomb(&num, &rand_state, 128)
+	defer gmp.clear(&num)
 
 	gmp.z_dump(num)
 }
