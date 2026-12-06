@@ -6,7 +6,7 @@ For more information on how to use GNU MP, please refer to the documentation.
 It is composed from the file doc/gmp.texi, and can be displayed on the screen
 or printed.
 
-> Use - info -f doc/gmp.texi to display it in your terminal
+> Use - info -f doc/gmp.info to display it in your terminal
 
 ## Getting started
 
