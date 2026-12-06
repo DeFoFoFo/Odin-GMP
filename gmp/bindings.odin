@@ -346,6 +346,8 @@ foreign lib {
 	// Set rop to the truncated integer part of the nth root of op and rem to the remainder
 	z_rootrem :: proc(rop, rem: ^Integer, #by_ptr op: Integer, n: c.ulong) ---
 	// Generate a random integer with long strings of zeros and ones in binary representation in the range 2^(n-1)..=2^n-1
+	//
+	// WARNING: state must be initialized by randinit
 	z_rrandomb :: proc(rop: ^Integer, state: ^Random_State, bits: Bit_Count) ---
 	// Scan num from the starting_bit and return the first 0 bit found, if no 0 bit is found, max(u64) is returned
 	z_scan0 :: proc(#by_ptr num: Integer, starting_bit: c.ulong = 0) ---
@@ -412,8 +414,12 @@ foreign lib {
 	// Set rop to base ^ exp
 	z_ui_pow_ui :: proc(rop: ^Integer, base, exp: c.ulong) ---
 	// Generate a uniformely distributed random integer in the range 0 ..= 2^n-1 bits
+	//
+	// WARNING: state must be initialized by randinit
 	z_urandomb :: proc(rop: ^Integer, random: ^Random_State, bits: Bit_Count) ---
 	// Generate a uniformely distributed random integer in the range 0 ..= n-1 digits
+	//
+	// WARNING: state must be initialized by randinit
 	z_urandomm :: proc(rop: ^Integer, random: ^Random_State, #by_ptr src: Integer) ---
 	// Set rop to op1 XOR op2
 	z_xor :: proc(rop: ^Integer, #by_ptr op1, op2: Integer) ---
