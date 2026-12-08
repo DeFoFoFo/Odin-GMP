@@ -6,12 +6,14 @@ Limb :: distinct uint
 Limb_Signed :: distinct int
 Bit_Count :: c.ulong
 
+// Arbitrarily large signed integer
 Integer :: struct {
 	_alloc: c.int,
 	_size: c.int,
 	_limbs: [^]Limb,
 }
 
+// Arbitrarily large floating point mantissa, with finite precision exponent (set with f_set_default_precision)
 Float :: struct {
 	_max_prec: c.int,
 	_size: c.int,
@@ -19,6 +21,7 @@ Float :: struct {
 	_limbs: [^]Limb,
 }
 
+// Arbitrarily large rational
 Rational :: struct {
 	_numerator: Integer,
 	_denominator: Integer,
