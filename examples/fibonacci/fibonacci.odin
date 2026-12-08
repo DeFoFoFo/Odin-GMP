@@ -15,13 +15,13 @@ main :: proc() {
 		gmp.set(&num2, 1)
 
 		for i in 0..<CALCULATE_N_FIBONACCI {
-			gmp.add(&result, num1, num2)
+			gmp.add(&result, &num1, &num2)
 			gmp.swap(&result, &num1)
-			gmp.set(&num2, result)
+			gmp.set(&num2, &result)
 		}
 	} else { // GMP's fibonacci function
 		gmp.z_fib_ui(&result, CALCULATE_N_FIBONACCI)
 	}
 
-	gmp.z_dump(result)
+	gmp.z_dump(&result)
 }

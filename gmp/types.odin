@@ -24,7 +24,7 @@ Rational :: struct {
 	_denominator: Integer,
 }
 
-Random_Algorithm :: enum {
+Random_Algorithm :: enum c.int {
 	RAND_ALG_DEFAULT = 0,
 	RAND_ALG_LC = RAND_ALG_DEFAULT, // Linear congruential
 }

@@ -6,11 +6,10 @@ CALCULATE_N_POW2 :: #config(CALCULATE_N, 1000000)
 
 main :: proc() {
 	num, result: gmp.Integer
-	gmp.init(&num, &result, nil)
-	defer gmp.clear(&num, &result, nil)
+	gmp.init(&num, 2)
+	defer gmp.clear(&num)
 
-	gmp.set(&num, 2)
-	gmp.pow(&result, num, CALCULATE_N_POW2)
+	gmp.pow(&num, &num, CALCULATE_N_POW2)
 
-	gmp.z_dump(result)
+	gmp.z_dump(&num)
 }
