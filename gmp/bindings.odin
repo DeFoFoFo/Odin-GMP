@@ -623,6 +623,10 @@ foreign lib {
 	f_div_2exp :: proc(rop: ^Float, op1: ^Float, bits: Bit_Count) ---
 	// Set rop to op1 / op2
 	f_div_ui :: proc(rop: ^Float, op1: ^Float, op2: c.ulong) ---
+	// Prints the num to stdout in base 10
+	//
+	// NOTE: prefer f_out_str if you want control over allocations or out stream
+	f_dump :: proc(num: ^Float) ---
 	// Returns true if the first n bits of op1 and op2 are equal
 	@(deprecated="This procedure is ill defined and should not be used")
 	f_eq :: proc(op1, op2: ^Float, bits: Bit_Count) -> b32 ---

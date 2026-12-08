@@ -146,6 +146,30 @@ set :: proc {
 	f_set_z,
 }
 
+integer :: proc {
+	integer_from_int,
+	integer_from_float,
+	integer_from_str,
+	integer_from_Float,
+	integer_from_Rational,
+}
+
+rational :: proc {
+	rational_from_ints,
+	rational_from_float,
+	rational_from_str,
+	rational_from_Float,
+	rational_from_Integer,
+}
+
+float :: proc {
+	float_from_int,
+	float_from_float,
+	float_from_str,
+	float_from_Rational,
+	float_from_Integer,
+}
+
 abs :: proc {
 	z_abs,
 	q_abs,
