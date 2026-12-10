@@ -7,25 +7,36 @@ import "core:c/libc"
 USE_SYSTEM_GMP :: #config(USE_SYSTEM_GMP, false)
 
 when USE_SYSTEM_GMP {
-	@(private) LIB_PATH :: "system:gmp"
+	@(private)
+	LIB_PATH :: "system:gmp"
 } else {
 	when ODIN_OS == .Windows {
-		@(private) LIB_EXT :: ".lib"
+		@(private)
+		LIB_EXT :: ".lib"
 	} else {
-		@(private) LIB_EXT :: ".a"
+		@(private)
+		LIB_EXT :: ".a"
 	}
 
-	@(private) LIB_PATH :: "lib/libgmp_" + ODIN_OS_STRING + "_" + ODIN_ARCH_STRING + LIB_EXT
+	@(private)
+	LIB_PATH :: "lib/libgmp_" + ODIN_OS_STRING + "_" + ODIN_ARCH_STRING + LIB_EXT
 
 	when !#exists(LIB_PATH) {
-		#panic("Could not find the compiled gmp library at \"" + #directory + LIB_PATH + "\", it can be compiled by running `\"" + #directory + "build_gmp.sh\"`")
+		#panic(
+			"Could not find the compiled gmp library at \"" +
+			#directory +
+			LIB_PATH +
+			"\", it can be compiled by running `\"" +
+			#directory +
+			"build_gmp.sh\"`",
+		)
 	}
 }
 
-foreign import lib { LIB_PATH }
+foreign import lib {LIB_PATH}
 
 // Integer functions
-@(default_calling_convention="c", link_prefix="__gmp", require_results)
+@(default_calling_convention = "c", link_prefix = "__gmp", require_results)
 foreign lib {
 	// Change the space for num to num_limbs
 	//
@@ -43,7 +54,7 @@ foreign lib {
 	z_addmul_ui :: proc(rop: ^Integer, op1: ^Integer, op2: c.ulong) ---
 	// Set rop to op1 AND op2
 	z_and :: proc(rop: ^Integer, op1, op2: ^Integer) ---
-	@(deprecated="Obsolete, do not use")
+	@(deprecated = "Obsolete, do not use")
 	z_array_init :: proc(num_array: [^]Integer, array_size: c.long, fixed_num_bits: c.long) ---
 	// Set rop to the binomial coefficient n over k
 	//
@@ -332,10 +343,10 @@ foreign lib {
 	// NOTE: Reasonable values of reps are 15-30
 	z_probab_prime_p :: proc(num: ^Integer, reps: c.int) -> Is_Prime ---
 	// Generate a random integer of at most max_size limbs
-	@(deprecated="Use z_urandomb or z_urandomm instead")
+	@(deprecated = "Use z_urandomb or z_urandomm instead")
 	z_random :: proc(rop: ^Integer, max_size: c.long) ---
 	// Generate a random integer of at most max_size limbs with long strings of zeros and ones in binary representation in the range 2^(n-1)..=2^n-1
-	@(deprecated="Use z_rrandomb instead")
+	@(deprecated = "Use z_rrandomb instead")
 	z_random2 :: proc(rop: ^Integer, n_limbs: c.long) ---
 	// Change the space allocated for x to n bits, if the bits is not large enough, num is set to 0
 	z_realloc2 :: proc(num: ^Integer, bits: Bit_Count) ---
@@ -492,7 +503,7 @@ z_even :: #force_inline proc "contextless" (num: ^Integer) -> b32 {
 }
 
 // Rational functions
-@(default_calling_convention="c", link_prefix="__gmp", require_results)
+@(default_calling_convention = "c", link_prefix = "__gmp", require_results)
 foreign lib {
 	// Set rop to abs(op)
 	q_abs :: proc(rop: ^Rational, op: ^Rational) ---
@@ -589,7 +600,7 @@ q_sgn :: #force_inline proc "contextless" (num: ^Rational) -> c.int {
 }
 
 // Float functions
-@(default_calling_convention="c", link_prefix="__gmp", require_results)
+@(default_calling_convention = "c", link_prefix = "__gmp", require_results)
 foreign lib {
 	// Set rop to abs(op)
 	f_abs :: proc(rop: ^Float, op: ^Float) ---
@@ -628,7 +639,7 @@ foreign lib {
 	// NOTE: prefer f_out_str if you want control over allocations or out stream
 	f_dump :: proc(num: ^Float) ---
 	// Returns true if the first n bits of op1 and op2 are equal
-	@(deprecated="This procedure is ill defined and should not be used")
+	@(deprecated = "This procedure is ill defined and should not be used")
 	f_eq :: proc(op1, op2: ^Float, bits: Bit_Count) -> b32 ---
 	// Return true if num truncated fits in an int
 	f_fits_sint_p :: proc(num: ^Float) -> b32 ---
@@ -765,9 +776,9 @@ f_sgn :: #force_inline proc "contextless" (num: ^Float) -> c.int {
 }
 
 // Random number functions
-@(default_calling_convention="c", link_prefix="__gmp_", require_results)
+@(default_calling_convention = "c", link_prefix = "__gmp_", require_results)
 foreign lib {
-	@(deprecated="Obsolete")
+	@(deprecated = "Obsolete")
 	randinit :: proc(state: ^Random_State, algorithm: Random_Algorithm, #c_vararg args: ..any) ---
 	// Initialize state with a default algorithm that is a compromise between speed and randomness
 	randinit_default :: proc(state: ^Random_State) ---

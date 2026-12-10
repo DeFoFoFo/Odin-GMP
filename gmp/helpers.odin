@@ -1,7 +1,7 @@
 package gmp
 
-import "core:strings"
 import "core:c"
+import "core:strings"
 
 // Integer helpers
 

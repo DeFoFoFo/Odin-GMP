@@ -1,7 +1,7 @@
 package pi
 
-import "core:c/libc"
 import "../../gmp"
+import "core:c/libc"
 
 // Calculate pi using the Gregory-Leibniz formula, VERY SLOW
 
@@ -21,7 +21,7 @@ main :: proc() {
 
 
 	add := true
-	for i in 0..<N_ITERATION {
+	for i in 0 ..< N_ITERATION {
 		if add {
 			gmp.add(&pi, &pi, &term)
 		} else {

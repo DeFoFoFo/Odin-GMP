@@ -1,7 +1,7 @@
 package random
 
-import "core:time"
 import "../../gmp"
+import "core:time"
 
 
 main :: proc() {
